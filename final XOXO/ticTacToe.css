@@ -1,0 +1,129 @@
+@import url('https://fonts.cdnfonts.com/css/common-pixel');
+@import url('https://fonts.cdnfonts.com/css/magic-school-one');
+body {
+    background-color: #6d03f89f;
+    /* Couleur de fond de la page */
+}
+
+h1 {
+    font-family: 'Magic School One', sans-serif;
+    font-size: 70px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 400px;
+    height: 400px;
+    margin: 20px auto;
+    background-color: #f1f1f1;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.board:before,
+.board:after {
+    content: "";
+    position: absolute;
+    background-color: #000;
+}
+
+.board .cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    cursor: pointer;
+    background-color: #fff;
+    transition: background-color 0.3s ease-in-out;
+    /* Added lines to separate cells */
+    border: 2px solid #000;
+    border-right: none;
+    border-bottom: none;
+}
+
+.board .cell:last-child {
+    border-right: 2px solid #000;
+}
+
+.board .cell:nth-child(3n) {
+    border-right: 2px solid #000;
+}
+
+.board .cell:nth-last-child(-n+3) {
+    border-bottom: 2px solid #000;
+}
+
+.board .cell.x {
+    color: #000000;
+    background-color: rgb(255, 0, 0);
+    font-family: 'Magic School Two', sans-serif;
+}
+
+.board .cell.o {
+    color: #000000;
+    background-color: rgb(0, 94, 0);
+    font-family: 'Magic School Two', sans-serif;
+}
+
+.board .cell:hover {
+    background-color: #E6E6E6;
+}
+
+.message {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 35px;
+    text-align: center;
+    font-family: 'Magic School Two', sans-serif;
+}
+
+.players {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 40px;
+    text-align: center;
+    font-family: 'Magic School Two', sans-serif;
+    display: flex;
+    justify-content: center;
+    /* Centre les éléments horizontalement */
+    text-align: center;
+}
+
+.players .player {
+    margin: 10px;
+    color: rgb(0, 0, 0);
+}
+
+.players .player.active {
+    color: #ff0015;
+}
+
+.player-container {
+    display: flex;
+    align-items: center;
+}
+
+.player-space {
+    margin-left: 10px;
+    /* Ajustez la valeur en fonction de l'espacement souhaité */
+}
+
+.button {
+    background-color: #2F80ED;
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease-in-out;
+    font-family: 'Magic School Two', sans-serif;
+}
+
+.button:hover {
+    background-color: #0E6EB8;
+}

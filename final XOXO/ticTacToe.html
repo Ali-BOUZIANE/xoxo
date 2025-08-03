@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html ng-app="XOXOApp">
+
+<head>
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" type="text/css" href="ticTacToe.css">
+</head>
+
+<body ng-controller="XOXOCtrl">
+
+    <center>
+        <h1>XOXO</h1>
+
+        <div class="players">
+            <div class="player" ng-class="{ 'active': Joueuractuel === 'X' }">
+                Joueur 1 (X): <input type="text" ng-model="Nomjoueur1">
+            </div>
+            <div class="player" ng-class="{ 'active': Joueuractuel === 'O' }">
+                Joueur 2 (O): <input type="text" ng-model="Nomjoueur2">
+            </div>
+        </div>
+
+        <div class="message" ng-if="gagnant">{{ messagegagnant() }}</div>
+        <div class="message" ng-if="plateauremplie() && !gagnant">Égalité !</div>
+        <div class="board">
+            <div class="cell" ng-class="{ 'x': cell === 'X', 'o': cell === 'O' }" ng-repeat="cell in cells track by $index" ng-click="jouerCoup($index)">
+                {{ cell }}
+            </div>
+        </div>
+
+        <div class="players">
+            <div class="player-container">
+                <div class="player" ng-class="{ 'active': Joueuractuel === 'X' }">{{ Nomjoueur1 }} (X): {{ Joueur1gagne }}</div>
+                <div class="player-space"></div>
+                <div class="player" ng-class="{ 'active': Joueuractuel === 'O' }">{{ Nomjoueur2 }} (O): {{ Joueur2gagne }}</div>
+            </div>
+        </div>
+
+
+        <button class="button" ng-click="nouvellePartie()">Nouvelle partie</button>
+    </center>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.9/angular.min.js "></script>
+    <script src="ticTacToe.js"></script>
+</body>
+
+</html>
